@@ -1,8 +1,13 @@
 .quiz-page {
   min-height: 100vh;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
   padding: 30px clamp(20px, 7vw, 120px) 80px;
   background: radial-gradient(circle at 50% -10%, #fffdf9 0, var(--cream) 53%, #f5efe7 100%);
   box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: visible;
 }
 .quiz-header {
   display: flex;
@@ -225,8 +230,8 @@
   .quiz-brand strong { font-size: 19px; }
   .quiz-brand small { font-size: 10px; }
   .quiz-back {
-    min-height: 40px;
-    padding: 10px 12px;
+    min-height: 44px;
+    padding: 10px 14px;
     display: inline-flex;
     align-items: center;
   }

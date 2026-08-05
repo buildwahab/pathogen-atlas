@@ -320,10 +320,17 @@ export default function ComparePage() {
         @media (max-width: 900px) {
           .compare-viewers {
             gap: 16px;
-            padding: 0 20px;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
           }
           .compare-viewer {
             padding: 18px;
+            min-width: 0;
+            max-width: 100%;
+          }
+          .compare-viewer-frame {
+            max-width: 100%;
           }
           .compare-viewer-meta {
             grid-template-columns: 1fr;

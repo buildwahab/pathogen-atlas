@@ -1,9 +1,13 @@
 .page {
   min-height: 100vh;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
   padding: 36px clamp(20px, 7vw, 120px) 96px;
   background: radial-gradient(circle at 50% -10%, #fffdf9 0, var(--cream) 53%, #f5efe7 100%);
   box-sizing: border-box;
   overflow-x: hidden;
+  overflow-y: visible;
 }
 
 .header,
@@ -232,6 +236,30 @@
 .event:focus-visible .lessonLink {
   color: #c9533b;
   letter-spacing: .02em;
+}
+
+/* Tablet: single-column timeline before the phone breakpoint */
+@media (max-width: 900px) and (min-width: 769px) {
+  .list::before {
+    left: 18px;
+    transform: none;
+  }
+
+  .event {
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .marker {
+    grid-column: 1;
+    margin-top: 28px;
+  }
+
+  .left .card,
+  .right .card {
+    grid-column: 2;
+    min-width: 0;
+  }
 }
 
 @media (max-width: 768px) {

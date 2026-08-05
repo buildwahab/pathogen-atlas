@@ -8,7 +8,7 @@ const chronologicalPathogens = [...pathogens].sort(
 
 export default function TimelinePage() {
   return (
-    <main className={styles.page}>
+    <main className={`timeline-page ${styles.page}`}>
       <header className={styles.header}>
         <Link className={styles.back} href="/">
           <span aria-hidden="true">←</span> Atlas

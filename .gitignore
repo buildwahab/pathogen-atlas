@@ -1,14 +1,10 @@
 # Dependencies
-node_modules/
 **/node_modules/
 
-# Next.js / build
-.next/
+# Next.js
 **/.next/
-out/
-dist/
-build/
-*.tsbuildinfo
+
+.tsbuildinfo
 
 # Env
 .env

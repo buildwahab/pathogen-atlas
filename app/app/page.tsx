@@ -296,20 +296,34 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
+    const root = document.documentElement;
+    if (mobileNavOpen) {
+      root.classList.add("nav-open");
+    } else {
+      root.classList.remove("nav-open");
+    }
+    return () => root.classList.remove("nav-open");
+  }, [mobileNavOpen]);
+
+  useEffect(() => {
     if (!mobileNavOpen) return;
 
-    const media = window.matchMedia("(max-width: 768px)");
+    // Match CSS drawer breakpoint (≤850px): menu + overlay rail.
+    const media = window.matchMedia("(max-width: 850px)");
     if (!media.matches) return;
 
-    const previousOverflow = document.body.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
     };
   }, [mobileNavOpen]);
 
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 768px)");
+    const media = window.matchMedia("(max-width: 850px)");
     const onChange = () => {
       if (!media.matches) closeMobileNav();
     };
