@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest an improvement or new educational capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature ideas are welcome. Please keep requests focused and educational in purpose.
+        Large changes are easier to evaluate when linked to a clear learner problem.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What learner or maintainer need does this address?
+      placeholder: It is hard to compare genome types across more than two pathogens because…
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the feature you would like, without assuming implementation details unless relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches, existing UI, or workarounds you evaluated.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area
+      options:
+        - Explore home / 3D viewer
+        - Lessons / scientific content
+        - Compare
+        - Timeline / library
+        - Quiz / notes
+        - Accessibility / performance
+        - Documentation / tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Mockups, references, or related issues.
+    validations:
+      required: false

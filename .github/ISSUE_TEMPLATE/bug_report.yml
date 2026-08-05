@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a defect in Pathogen Atlas
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Pathogen Atlas.
+        Please search [existing issues](https://github.com/buildwahab/pathogen-atlas/issues) before filing a new one.
+        For security concerns, use [SECURITY.md](https://github.com/buildwahab/pathogen-atlas/blob/main/SECURITY.md) instead.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A clear, short description of the problem.
+      placeholder: The 3D viewer fails to load on Safari when…
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps that reliably trigger the issue.
+      placeholder: |
+        1. Open the live demo or local app
+        2. Select a pathogen
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead. Include console errors if available.
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did you see this?
+      options:
+        - Live demo (https://pathogen-atlas.vercel.app)
+        - Local development (`npm run dev`)
+        - Local production build (`npm run build` + `npm run start`)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      description: Example — Chrome 128 on macOS 14, or Firefox 129 on Ubuntu 24.04
+      placeholder: Chrome 128 / Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Screenshots, screen recordings, related PRs, or notes.
+    validations:
+      required: false

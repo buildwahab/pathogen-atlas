@@ -1,10 +1,13 @@
 # Pathogen Atlas
 
+[![CI](https://github.com/buildwahab/pathogen-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/buildwahab/pathogen-atlas/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Pathogen Atlas is an interactive educational web application for exploring viruses through optimized 3D models, structured scientific summaries, and focused study tools. It presents pathogens as museum-style specimens—accurate enough for learning, approachable enough for curious browsers.
 
-## Purpose
+> **Live demo:** [https://pathogen-atlas.vercel.app](https://pathogen-atlas.vercel.app)
 
-The project aims to make microscopic pathogens easier to understand. Learners can inspect structure in 3D, review classification and disease facts, compare specimens side by side, follow discovery history, and open deeper lesson pages for each virus. Content is drawn from structured pathogen metadata and markdown lesson sources, with visual assets (GLB models and WebP imagery) kept alongside the app for a self-contained educational experience.
+This project is built for curious minds and evidence-led learning. **It is not a substitute for clinical advice or formal medical training.**
 
 ## Features
 
@@ -86,12 +89,12 @@ Static assets live only under `app/public/assets` and are served by Next.js at `
 ## Installation
 
 ```bash
-git clone https://github.com/<your-org>/pathogen-atlas.git
+git clone https://github.com/buildwahab/pathogen-atlas.git
 cd pathogen-atlas/app
 npm install
 ```
 
-Static models and images ship inside `app/public/assets` (not a symlink). After install, files under `/assets/models` and `/assets/images` resolve automatically in development and production.
+Static models and images ship inside `app/public/assets`. After install, files under `/assets/models` and `/assets/images` resolve automatically in development and production.
 
 ## Local development
 
@@ -126,7 +129,15 @@ npm run start
 
 Static pathogen routes are generated at build time via `generateStaticParams` for each slug under `/pathogen/[slug]`.
 
-## Deployment (Vercel)
+CI runs lint and build on every push and pull request to `main` (see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+
+## Deployment
+
+### Vercel (recommended)
+
+The live deployment is available at **[https://pathogen-atlas.vercel.app](https://pathogen-atlas.vercel.app)**.
+
+To deploy your own instance:
 
 1. Push the repository to GitHub.
 2. Import the project in [Vercel](https://vercel.com/).
@@ -135,7 +146,7 @@ Static pathogen routes are generated at build time via `generateStaticParams` fo
    - **Install:** `npm install`
    - **Build:** `npm run build`
    - **Output:** Next.js (automatic)
-5. Confirm `app/public/assets` is present in the repo (models and images). Next.js serves them at `/assets/models` and `/assets/images` with no symlink or extra copy step.
+5. Confirm `app/public/assets` is present in the repo (models and images). Next.js serves them at `/assets/models` and `/assets/images`.
 6. Deploy.
 
 No environment variables are required for the current v1 feature set.
@@ -186,6 +197,14 @@ Further audit and screen-reader polish remain welcome contributions.
 
 Contributions that improve accuracy, accessibility, performance, or documentation are welcome.
 
+Please read:
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — setup, workflow, and content guidelines
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — community standards
+- [SECURITY.md](SECURITY.md) — private vulnerability reporting
+
+Quick start for pull requests:
+
 1. Fork the repository and create a feature branch.
 2. Keep changes focused; match existing TypeScript, React, and CSS patterns.
 3. Prefer evidence-based scientific wording; update both `app/data/pathogens.ts` and `docs/virus-data/` when content changes.
@@ -198,13 +217,9 @@ For design direction, see `docs/design-system.md`.
 
 This project is licensed under the [MIT License](LICENSE).
 
-If a `LICENSE` file is not yet present in your clone, add the standard MIT text at the repository root before publishing.
-
 ## Acknowledgements
 
 - Pathogen lesson drafts and reference notes in `docs/virus-data/`
 - 3D and illustration prompts in `prompts/` used during asset production
 - [Three.js](https://threejs.org/), [React Three Fiber](https://docs.pmnd.rs/react-three-fiber), and [Drei](https://github.com/pmndrs/drei)
 - [Next.js](https://nextjs.org/) and the broader open-source React ecosystem
-
-Pathogen Atlas is built for curious minds and evidence-led learning. It is not a substitute for clinical advice or formal medical training.
