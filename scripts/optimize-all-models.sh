@@ -5,8 +5,8 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GLTF_TRANSFORM="$ROOT_DIR/app/node_modules/.bin/gltf-transform"
-MODELS_DIR="$ROOT_DIR/assets/models"
-OUT_DIR="$ROOT_DIR/assets/models-optimized"
+MODELS_DIR="$ROOT_DIR/app/public/assets/models"
+OUT_DIR="$ROOT_DIR/app/public/assets/models-optimized"
 WORK_DIR="$(mktemp -d)"
 
 cleanup() { rm -rf "$WORK_DIR"; }

@@ -41,7 +41,7 @@ Add screenshots under `docs/screenshots/` and update the paths below.
 | Framework | [Next.js](https://nextjs.org/) 15 (App Router) |
 | UI | React 19, TypeScript, Tailwind CSS, custom CSS |
 | 3D | Three.js, React Three Fiber, Drei |
-| Assets | GLB models, WebP images (linked from `app/public/assets`) |
+| Assets | GLB models, WebP images in `app/public/assets` (served at `/assets/...`) |
 | Model tooling | `@gltf-transform/cli` (optional optimization scripts) |
 | Lint | ESLint with `eslint-config-next` |
 
@@ -63,10 +63,10 @@ Pathogen Atlas/
 │   │   └── lesson/           # Lesson section components
 │   ├── data/pathogens.ts     # Pathogen metadata catalog
 │   ├── lib/                  # Lesson content loading
-│   └── public/assets -> ../../assets
-├── assets/
-│   ├── models/               # Optimized GLB files
-│   └── images/               # Renders and educational WebP sets
+│   └── public/
+│       └── assets/           # Sole static-asset source of truth
+│           ├── models/       # Optimized GLB files
+│           └── images/       # Renders and educational WebP sets
 ├── docs/
 │   ├── design-system.md
 │   ├── roadmap/
@@ -75,6 +75,8 @@ Pathogen Atlas/
 ├── scripts/                  # Model optimization shell scripts
 └── README.md
 ```
+
+Static assets live only under `app/public/assets` and are served by Next.js at `/assets/...` (for example `/assets/models/sars-cov-2.glb` and `/assets/images/renders/sars-cov-2.webp`).
 
 ## Requirements
 
@@ -89,7 +91,7 @@ cd pathogen-atlas/app
 npm install
 ```
 
-`app/public/assets` is a symlink to the repository `assets/` folder. On Windows, enable Developer Mode or recreate the link if installs fail to resolve static models and images.
+Static models and images ship inside `app/public/assets` (not a symlink). After install, files under `/assets/models` and `/assets/images` resolve automatically in development and production.
 
 ## Local development
 
@@ -133,7 +135,7 @@ Static pathogen routes are generated at build time via `generateStaticParams` fo
    - **Install:** `npm install`
    - **Build:** `npm run build`
    - **Output:** Next.js (automatic)
-5. Ensure the `public/assets` symlink (or equivalent copy of `assets/`) is available at build time so `/assets/models` and `/assets/images` resolve.
+5. Confirm `app/public/assets` is present in the repo (models and images). Next.js serves them at `/assets/models` and `/assets/images` with no symlink or extra copy step.
 6. Deploy.
 
 No environment variables are required for the current v1 feature set.

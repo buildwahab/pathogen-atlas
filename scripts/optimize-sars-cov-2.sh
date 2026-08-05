@@ -4,8 +4,8 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GLTF_TRANSFORM="$ROOT_DIR/app/node_modules/.bin/gltf-transform"
-INPUT="$ROOT_DIR/assets/models/sars-cov-2.glb"
-OUTPUT_DIR="$ROOT_DIR/assets/models-optimized"
+INPUT="$ROOT_DIR/app/public/assets/models/sars-cov-2.glb"
+OUTPUT_DIR="$ROOT_DIR/app/public/assets/models-optimized"
 OUTPUT="$OUTPUT_DIR/sars-cov-2.glb"
 TEXTURE_INPUT=""
 WORK_DIR="$(mktemp -d)"
